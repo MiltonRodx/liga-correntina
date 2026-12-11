@@ -9,4 +9,13 @@
 
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
-Probar a mano: `python liga.py`
+**Implementado:**
+- `sql/posiciones.sql`: consulta con CTEs (local, visitante, suma, ordenado) que calcula PJ, PG, PE, PP, GF, GC, DG, pts por equipo
+- `liga.py`: función `tabla_posiciones(base)` que ejecuta la consulta
+- Tests unitarios: CA-1 a CA-4 (cálculo stats, ignora sin jugar, orden, empate posición)
+- E2E: `test_e2e_hu1_tabla_posiciones_completa`
+
+Probar a mano: `python liga.py` (imprime goles por fecha y tabla completa con tabuladores)
+
+Tests unitarios: `python -m pytest -m "not e2e"`
+Tests E2E: `python -m pytest -m e2e`

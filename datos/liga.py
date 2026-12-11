@@ -37,6 +37,15 @@ def goles_por_fecha(base):
     return consultar(base, "goles_por_fecha")
 
 
+def tabla_posiciones(base):
+    """Devuelve la tabla de posiciones del torneo."""
+    return consultar(base, "posiciones")
+
+
 if __name__ == "__main__":
     for fecha, goles in goles_por_fecha(cargar()):
         print(f"Fecha {fecha}: {goles} goles")
+    print("\nTabla de posiciones:")
+    print("Pos\tEquipo\t\tPJ\tPG\tPE\tPP\tGF\tGC\tDG\tPts")
+    for fila in tabla_posiciones(cargar()):
+        print("\t".join(str(c) for c in fila))
